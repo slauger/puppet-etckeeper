@@ -1,0 +1,14 @@
+---
+etckeeper::package_name: 'etckeeper'
+etckeeper::package_ensure: 'present'
+etckeeper::git_package_name: 'git'
+etckeeper::manage_git_package: true
+etckeeper::vcs_user_name: ~
+etckeeper::vcs_user_email: ~
+etckeeper::git_commit_options: ~
+etckeeper::avoid_daily_autocommits: false
+etckeeper::avoid_special_file_warning: false
+etckeeper::avoid_commit_before_install: false
+etckeeper::push_remotes: []
+etckeeper::gitignore_entries: []
+etckeeper::conf_dir: '/etc/etckeeper'

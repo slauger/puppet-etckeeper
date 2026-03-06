@@ -1,0 +1,9 @@
+.bundle/
+.vagrant/
+vendor/
+spec/fixtures/
+Gemfile.lock
+*.swp
+.idea/
+.vscode/
+.yardoc/

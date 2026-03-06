@@ -1,0 +1,18 @@
+<%- | | -%>
+# Managed by Puppet
+VCS="git"
+<% if $etckeeper::git_commit_options { -%>
+GIT_COMMIT_OPTIONS="<%= $etckeeper::git_commit_options %>"
+<% } -%>
+<% if $etckeeper::avoid_daily_autocommits { -%>
+AVOID_DAILY_AUTOCOMMITS=1
+<% } -%>
+<% if $etckeeper::avoid_special_file_warning { -%>
+AVOID_SPECIAL_FILE_WARNING=1
+<% } -%>
+<% if $etckeeper::avoid_commit_before_install { -%>
+AVOID_COMMIT_BEFORE_INSTALL=1
+<% } -%>
+<% unless $etckeeper::push_remotes.empty { -%>
+PUSH_REMOTE="<%= $etckeeper::push_remotes.join(' ') %>"
+<% } -%>
