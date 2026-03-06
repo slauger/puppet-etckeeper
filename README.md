@@ -1,16 +1,63 @@
 # puppet-etckeeper
 
-Puppet module to manage [etckeeper](https://etckeeper.branchable.com/) for keeping `/etc` under git version control.
+[![License](https://img.shields.io/github/license/slauger/puppet-etckeeper.svg)](https://github.com/slauger/puppet-etckeeper/blob/main/LICENSE)
+[![Build Status](https://github.com/slauger/puppet-etckeeper/actions/workflows/ci.yml/badge.svg)](https://github.com/slauger/puppet-etckeeper/actions/workflows/ci.yml)
+
+## Table of Contents
+
+1. [Overview](#overview)
+1. [Module Description](#module-description)
+1. [Setup - The basics of getting started with etckeeper](#setup)
+    - [What etckeeper affects](#what-etckeeper-affects)
+    - [Setup requirements](#setup-requirements)
+    - [Beginning with etckeeper](#beginning-with-etckeeper)
+1. [Usage - Configuration options and additional functionality](#usage)
+1. [Reference](#reference)
+1. [Limitations](#limitations)
+1. [Copyright and License](#copyright-and-license)
+
+## Overview
+
+Manage [etckeeper](https://etckeeper.branchable.com/) to keep `/etc` under git version control.
+
+## Module Description
+
+This module installs and configures etckeeper with git as the version control backend.
+etckeeper automatically commits changes to `/etc` on package installations and provides
+a daily cronjob for uncommitted changes.
+
+## Setup
+
+### What etckeeper affects
+
+- The `etckeeper` and `git` packages.
+- The etckeeper configuration file at `/etc/etckeeper/etckeeper.conf`.
+- Initializes a git repository in `/etc` via `etckeeper init`.
+- Optionally configures git user name and email in `/etc/.git/config`.
+- Optionally manages additional entries in `/etc/.gitignore`.
+
+### Setup requirements
+
+Please review `metadata.json` for a list of requirements.
+
+On RHEL-based systems, the EPEL repository is required as etckeeper is not
+available in the base repositories.
+
+### Beginning with etckeeper
+
+`include etckeeper` is all you need to get it running.
 
 ## Usage
 
-### Basic
+All interaction with the etckeeper module can be done through the main etckeeper class.
+
+### I just want etckeeper, what's the minimum I need?
 
 ```puppet
 include etckeeper
 ```
 
-### With git user configuration
+### I'd like to set a git user for commits
 
 ```puppet
 class { 'etckeeper':
@@ -19,7 +66,7 @@ class { 'etckeeper':
 }
 ```
 
-### With custom gitignore entries
+### I'd like to add custom gitignore entries
 
 ```puppet
 class { 'etckeeper':
@@ -30,7 +77,7 @@ class { 'etckeeper':
 }
 ```
 
-### Disable daily autocommits
+### I'd like to disable daily autocommits
 
 ```puppet
 class { 'etckeeper':
@@ -38,7 +85,7 @@ class { 'etckeeper':
 }
 ```
 
-### Push to remote after commit
+### I'd like to push to a remote after each commit
 
 ```puppet
 class { 'etckeeper':
@@ -46,25 +93,24 @@ class { 'etckeeper':
 }
 ```
 
-## Requirements
+### I'd like to pass additional options to git commit
 
-- Puppet >= 8.0.0
-- [puppetlabs/stdlib](https://forge.puppet.com/puppetlabs/stdlib) >= 8.0.0
-
-## Supported Operating Systems
-
-- RedHat / CentOS / Rocky / AlmaLinux / OracleLinux 8, 9
-- Debian 11, 12
-- Ubuntu 22.04, 24.04
-- SLES 15
-- Archlinux
-
-On RHEL-based systems, the EPEL repository is required as etckeeper is not available in the base repositories.
+```puppet
+class { 'etckeeper':
+  git_commit_options => '--no-gpg-sign',
+}
+```
 
 ## Reference
 
-See [REFERENCE.md](REFERENCE.md) for the full parameter reference.
+Reference documentation is generated using
+[puppet-strings](https://puppet.com/docs/puppet/latest/puppet_strings.html)
+and available in [REFERENCE.md](REFERENCE.md).
 
-## License
+## Limitations
 
-This module is licensed under the [MIT License](LICENSE).
+See `metadata.json` for supported and tested operating systems.
+
+## Copyright and License
+
+This module is distributed under the [MIT License](LICENSE).
