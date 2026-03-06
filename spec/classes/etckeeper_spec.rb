@@ -72,14 +72,14 @@ describe 'etckeeper' do
       end
 
       context 'with push_remotes' do
-        let(:params) { { push_remotes: ['origin', 'backup'] } }
+        let(:params) { { push_remotes: %w[origin backup] } }
 
         it { is_expected.to compile.with_all_deps }
         it { is_expected.to contain_file('/etc/etckeeper/etckeeper.conf').with_content(%r{PUSH_REMOTE="origin backup"}) }
       end
 
       context 'with gitignore_entries' do
-        let(:params) { { gitignore_entries: ['*.secret', 'ssl/private/'] } }
+        let(:params) { { gitignore_entries: %w[*.secret ssl/private/] } }
 
         it { is_expected.to compile.with_all_deps }
         it { is_expected.to contain_file_line('/etc/.gitignore *.secret').with_line('*.secret') }
