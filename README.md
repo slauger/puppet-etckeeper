@@ -49,56 +49,47 @@ available in the base repositories.
 
 ## Usage
 
-All interaction with the etckeeper module can be done through the main etckeeper class.
+All interaction with the etckeeper module can be done through the main
+etckeeper class. Parameters are configured via Hiera.
 
-### I just want etckeeper, what's the minimum I need?
+### Basic
 
 ```puppet
 include etckeeper
 ```
 
-### I'd like to set a git user for commits
+### Setting a git user for commits
 
-```puppet
-class { 'etckeeper':
-  vcs_user_name  => 'root',
-  vcs_user_email => 'root@example.com',
-}
+```yaml
+etckeeper::vcs_user_name: 'root'
+etckeeper::vcs_user_email: 'root@example.com'
 ```
 
-### I'd like to add custom gitignore entries
+### Adding custom gitignore entries
 
-```puppet
-class { 'etckeeper':
-  gitignore_entries => [
-    '*.secret',
-    'ssl/private/',
-  ],
-}
+```yaml
+etckeeper::gitignore_entries:
+  - '*.secret'
+  - 'ssl/private/'
 ```
 
-### I'd like to disable daily autocommits
+### Disabling daily autocommits
 
-```puppet
-class { 'etckeeper':
-  avoid_daily_autocommits => true,
-}
+```yaml
+etckeeper::avoid_daily_autocommits: true
 ```
 
-### I'd like to push to a remote after each commit
+### Pushing to a remote after each commit
 
-```puppet
-class { 'etckeeper':
-  push_remotes => ['origin'],
-}
+```yaml
+etckeeper::push_remotes:
+  - 'origin'
 ```
 
-### I'd like to pass additional options to git commit
+### Passing additional options to git commit
 
-```puppet
-class { 'etckeeper':
-  git_commit_options => '--no-gpg-sign',
-}
+```yaml
+etckeeper::git_commit_options: '--no-gpg-sign'
 ```
 
 ## Reference
